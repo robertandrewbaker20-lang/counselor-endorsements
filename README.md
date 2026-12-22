@@ -90,9 +90,21 @@ npm start
 
 ## Screenshots
 
-<!-- Add screenshots before you publish this repo. Suggested shots: the infomercial homepage, a product clip playing, and the Visual Lab after a prompt. -->
+![Infomercial homepage on a desktop](docs/screenshots/infomercial-desktop.png)
 
-_Screenshots coming soon._
+Homepage at desktop width, top of the page.
+
+![Featured products on the homepage](docs/screenshots/infomercial-products.png)
+
+Homepage scrolled to the featured products grid.
+
+![Infomercial homepage on a phone](docs/screenshots/infomercial-phone.png)
+
+Homepage on a phone-sized screen.
+
+![Visual Lab showing how a lever works](docs/screenshots/visual-lab-lever.png)
+
+Visual Lab after printing "how a lever works," with the concept panel and the 3D model.
 
 ## Live demo
 
