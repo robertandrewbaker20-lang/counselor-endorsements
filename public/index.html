@@ -4,15 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Counselor's Questionable Endorsements</title>
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
-  <a href="tel:1800722626" class="phone-bubble" aria-label="Call Now! 1-800-SCAM Operators standing by*">
-    <span class="phone-bubble-label">Call Now!</span>
-    <span class="phone-bubble-number">1-800-SCAM</span>
-    <span class="phone-bubble-sub">Operators standing by*</span>
-  </a>
-
   <div class="infomercial-ticker" aria-hidden="true">
     <div class="infomercial-ticker-track">
       <span>LIMITED TIME OFFER</span>
@@ -73,6 +68,15 @@
         <p class="offer-banner-main">🎉 SPECIAL TV OFFER 🎉</p>
         <p class="offer-banner-detail">3 easy payments of <strong>$5.99</strong> — supplies extremely limited*</p>
       </section>
+
+      <div class="phone-bubble-anchor">
+        <button type="button" class="phone-bubble" id="phone-bubble" aria-describedby="phone-bubble-note">
+          <span class="phone-bubble-label">Call Now!</span>
+          <span class="phone-bubble-number">1-800-SCAM</span>
+          <span class="phone-bubble-sub">Operators standing by*</span>
+        </button>
+        <p id="phone-bubble-note" class="phone-bubble-note" role="status" hidden>This is a fake number.</p>
+      </div>
 
       <section class="products-section" aria-label="Featured fake products">
         <h2 class="section-heading">
@@ -150,6 +154,6 @@
     </aside>
   </div>
 
-  <script type="module" src="script.js?v=6"></script>
+  <script type="module" src="script.js?v=7"></script>
 </body>
 </html>

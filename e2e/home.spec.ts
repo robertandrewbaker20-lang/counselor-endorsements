@@ -114,6 +114,53 @@ test("home and visual lab have no serious or critical axe violations", async ({ 
   await expectNoSeriousViolations(page);
 });
 
+test("phone bubble is a fake-number button and stays clear of mobile content", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+  const bubble = page.getByRole("button", { name: /1-800-SCAM/ });
+  await expect(bubble).toBeVisible();
+  await expect(page.getByText("This is a fake number.")).toBeHidden();
+
+  const overlap = await page.evaluate(() => {
+    const bubbleEl = document.querySelector(".phone-bubble");
+    const offer = document.querySelector(".offer-banner");
+    if (!(bubbleEl instanceof HTMLElement) || !(offer instanceof HTMLElement)) {
+      return { offer: true, footer: true, position: "missing", subFont: "0px" };
+    }
+    const hits = (a: DOMRect, b: DOMRect) =>
+      !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+    const bubbleBox = bubbleEl.getBoundingClientRect();
+    const offerBox = offer.getBoundingClientRect();
+    window.scrollTo(0, document.body.scrollHeight);
+    const footer = document.querySelector(".footer");
+    const footerBox = footer instanceof HTMLElement ? footer.getBoundingClientRect() : null;
+    const bubbleAfterScroll = bubbleEl.getBoundingClientRect();
+    return {
+      offer: hits(bubbleBox, offerBox),
+      footer: footerBox ? hits(bubbleAfterScroll, footerBox) : true,
+      position: getComputedStyle(bubbleEl).position,
+      subFont: getComputedStyle(document.querySelector(".phone-bubble-sub")!).fontSize,
+    };
+  });
+  expect(overlap.offer).toBe(false);
+  expect(overlap.footer).toBe(false);
+  expect(overlap.position).not.toBe("fixed");
+  expect(parseFloat(overlap.subFont)).toBeGreaterThanOrEqual(11);
+
+  await bubble.click();
+  await expect(page.getByRole("status")).toHaveText("This is a fake number.");
+});
+
+test("favicon is served", async ({ request }) => {
+  const response = await request.get("/favicon.ico");
+  expect(response.ok()).toBeTruthy();
+});
+
 test("pages do not scroll horizontally at 390px", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
