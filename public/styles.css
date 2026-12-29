@@ -71,31 +71,47 @@ body {
 }
 
 /* Phone bubble */
-.phone-bubble {
+.phone-bubble-anchor {
   position: fixed;
   top: 4.5rem;
   right: 1rem;
   z-index: 100;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  width: 7.5rem;
+}
+
+.phone-bubble {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: 0.85rem 1.1rem;
+  justify-content: center;
+  padding: 0.85rem 0.7rem;
   background: radial-gradient(circle at 30% 20%, #fff 0%, var(--infomercial-yellow) 45%, var(--infomercial-orange) 100%);
   border: 4px solid var(--scout-red);
   border-radius: 50%;
   width: 7.5rem;
   height: 7.5rem;
-  text-decoration: none;
   color: var(--scout-red);
   box-shadow:
     0 0 0 4px var(--white),
     0 6px 20px rgba(0, 0, 0, 0.35);
   animation: phone-pulse 1.8s ease-in-out infinite;
   text-align: center;
+  font-family: inherit;
+  cursor: pointer;
+  appearance: none;
+}
+
+.phone-bubble:focus-visible {
+  outline: 3px solid var(--scout-gold);
+  outline-offset: 4px;
 }
 
 .phone-bubble-label {
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -110,10 +126,32 @@ body {
 }
 
 .phone-bubble-sub {
-  font-size: 0.45rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
   opacity: 0.85;
+}
+
+.phone-bubble-note {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.5rem);
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--white);
+  background: var(--scout-red);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.phone-bubble-note[hidden] {
+  display: none;
 }
 
 @keyframes phone-pulse {
@@ -905,21 +943,30 @@ body {
     padding-right: 1.15rem;
   }
 
+  .phone-bubble-anchor {
+    position: static;
+    align-items: center;
+    width: auto;
+    margin: 0 0 1.75rem;
+  }
+
+  .phone-bubble-note {
+    position: static;
+    transform: none;
+  }
+
   .phone-bubble {
-    top: auto;
-    bottom: 1rem;
-    right: 0.75rem;
-    width: 6.5rem;
-    height: 6.5rem;
-    padding: 0.7rem;
+    width: 7.5rem;
+    height: 7.5rem;
+    padding: 0.85rem 0.7rem;
   }
 
   .phone-bubble-number {
-    font-size: 0.8rem;
+    font-size: 0.95rem;
   }
 
   .page-shell {
-    padding: 1rem 0.75rem 5.5rem;
+    padding: 1rem 0.75rem 2rem;
   }
 
   .products-grid {

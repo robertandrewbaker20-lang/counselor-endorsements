@@ -114,5 +114,16 @@ function startFakeCountdown() {
   }, 1000);
 }
 
+function setupPhoneBubble() {
+  const bubble = document.getElementById("phone-bubble");
+  const note = document.getElementById("phone-bubble-note");
+  if (!bubble || !note) return;
+
+  bubble.addEventListener("click", () => {
+    note.hidden = false;
+  });
+}
+
 renderProducts();
 startFakeCountdown();
+setupPhoneBubble();

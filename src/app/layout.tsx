@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   title: "Prompt & Print Visual Lab",
   description:
     "Type what you want to understand — watch a 3D printer build it layer by layer.",
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({
